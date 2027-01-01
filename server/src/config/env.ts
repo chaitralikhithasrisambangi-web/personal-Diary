@@ -29,11 +29,12 @@ const photosDir = resolveDir(process.env.PHOTOS_DIR, path.join(storageRoot, 'pho
 const backupsDir = resolveDir(process.env.BACKUPS_DIR, path.join(storageRoot, 'backups'));
 
 // Temporary diagnostic: show resolved storage paths
-console.log('DIARY STORAGE PATHS:', {
+console.log('DIARY STORAGE DEBUG:', {
+  STORAGE_ROOT_ENV: process.env.STORAGE_ROOT ?? 'NOT SET',
+  PHOTOS_DIR_ENV: process.env.PHOTOS_DIR ?? 'NOT SET',
+  BACKUPS_DIR_ENV: process.env.BACKUPS_DIR ?? 'NOT SET',
+  PROJECT_ROOT,
   storageRoot,
-  dataDir,
-  photosDir,
-  backupsDir,
 });
 
 // Ensure private storage directories exist
