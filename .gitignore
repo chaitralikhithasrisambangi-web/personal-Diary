@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+server/.env
+client/.env
+initial-admin-credentials.txt
+server/initial-admin-credentials.txt
+owner-passcode.txt
+server/owner-passcode.txt
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Database & Private User Storage
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+/storage/
+!/storage/.gitkeep
+server/prisma/*.db
+server/prisma/*.db-journal
+server/prisma/*.db-wal
+server/prisma/*.db-shm
+backups/
+
+# Build outputs
+dist/
+server/dist/
+client/dist/
+build/
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

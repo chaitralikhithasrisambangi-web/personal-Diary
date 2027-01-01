@@ -1,0 +1,25 @@
+{
+  "name": "lytras-diary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lytra's Diary — Private full-stack vintage personal journal",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "db:generate": "npm run prisma:generate --prefix server",
+    "db:migrate": "npm run prisma:migrate --prefix server",
+    "db:deploy": "npm run prisma:deploy --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client",
+    "test": "npm test --prefix server"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}
