@@ -28,11 +28,18 @@ const dataDir = path.join(storageRoot, 'data');
 const photosDir = resolveDir(process.env.PHOTOS_DIR, path.join(storageRoot, 'photos'));
 const backupsDir = resolveDir(process.env.BACKUPS_DIR, path.join(storageRoot, 'backups'));
 
+// Temporary diagnostic: show resolved storage paths
+console.log('DIARY STORAGE PATHS:', {
+  storageRoot,
+  dataDir,
+  photosDir,
+  backupsDir,
+});
+
 // Ensure private storage directories exist
 for (const dir of [storageRoot, dataDir, photosDir, backupsDir]) {
   fs.mkdirSync(dir, { recursive: true });
 }
-
 // Compute default SQLite DATABASE_URL inside private storage/data/
 const defaultDbPath = path.join(dataDir, 'lytras-diary.db').replace(/\\/g, '/');
 if (!process.env.DATABASE_URL) {
