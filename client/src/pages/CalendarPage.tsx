@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Camera, ChevronLeft, ChevronRight, Feather, Loader2 } from 'lucide-react';
 import { PageHeader, PhotoLightbox } from '../components/CommonUI';
-import { apiFetch, formatReadableDate, getTodayDateStr, MONTH_NAMES } from '../services/api';
+import { apiFetch, formatReadableDate, getTodayDateStr, MONTH_NAMES, photoUrl } from '../services/api';
 import type { CalendarDayMarker, DailyEntry, ScrapbookMemory } from '../types';
 
 export function CalendarPage() {
@@ -298,10 +298,10 @@ export function CalendarPage() {
                             {mem.photos.map((p) => (
                               <img
                                 key={p.id}
-                                src={`/api/photos/${p.id}`}
+                                src={photoUrl(p.id)}
                                 alt={mem.title}
                                 className="aspect-square cursor-pointer rounded object-cover"
-                                onClick={() => setLightboxUrl(`/api/photos/${p.id}`)}
+                                onClick={() => setLightboxUrl(photoUrl(p.id))}
                               />
                             ))}
                           </div>

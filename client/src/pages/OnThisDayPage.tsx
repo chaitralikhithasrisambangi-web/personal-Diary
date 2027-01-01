@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Loader2 } from 'lucide-react';
 import { EmptyState, PageHeader, PhotoLightbox } from '../components/CommonUI';
-import { apiFetch, formatReadableDate, formatShortDate, getTodayDateStr } from '../services/api';
+import { apiFetch, formatReadableDate, formatShortDate, getTodayDateStr, photoUrl } from '../services/api';
 import type { DailyEntry, ScrapbookMemory } from '../types';
 
 interface OnThisDayResponse {
@@ -85,10 +85,10 @@ export function OnThisDayPage() {
                 <div key={mem.id} className="polaroid-frame">
                   {mem.photos[0] && (
                     <img
-                      src={`/api/photos/${mem.photos[0].id}`}
+                      src={photoUrl(mem.photos[0].id)}
                       alt={mem.title}
                       className="aspect-[4/3] w-full cursor-pointer rounded-sm object-cover"
-                      onClick={() => setLightboxUrl(`/api/photos/${mem.photos[0].id}`)}
+                      onClick={() => setLightboxUrl(photoUrl(mem.photos[0].id))}
                     />
                   )}
                   <div className="mt-3 text-center">

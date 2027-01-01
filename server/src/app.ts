@@ -31,9 +31,22 @@ export function createApp() {
     })
   );
 
+  const allowedOrigins = env.clientOrigin
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   app.use(
     cors({
-      origin: env.clientOrigin,
+      origin: (origin, callback) => {
+        // Allow same-origin / server-to-server requests with no Origin header
+        if (!origin) return callback(null, true);
+        if (allowedOrigins.includes(origin)) return callback(null, true);
+        if (origin === 'https://localhost' || origin === 'capacitor://localhost') {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      },
       credentials: true,
     })
   );
@@ -45,8 +58,8 @@ export function createApp() {
   // Mount API routes
   app.use('/api', apiRouter);
 
-  // Unknown API routes
-  app.use('/api/*', (_req, res) => {
+  // Unknown API routes must always return JSON (never SPA index.html)
+  app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found.', code: 'NOT_FOUND' });
   });
 
@@ -54,7 +67,11 @@ export function createApp() {
   const clientDist = path.join(env.projectRoot, 'client', 'dist');
   if (fs.existsSync(clientDist)) {
     app.use(express.static(clientDist));
-    app.get('*', (_req, res) => {
+    app.get('*', (req, res) => {
+      if (req.path === '/api' || req.path.startsWith('/api/')) {
+        res.status(404).json({ error: 'API endpoint not found.', code: 'NOT_FOUND' });
+        return;
+      }
       res.sendFile(path.join(clientDist, 'index.html'));
     });
   }

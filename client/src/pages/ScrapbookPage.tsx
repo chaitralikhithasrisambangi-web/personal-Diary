@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { ConfirmDialog, EmptyState } from '../components/CommonUI';
 import { BotanicalSprig } from '../components/FloralDecor';
-import { apiFetch, getTodayDateStr, MONTH_NAMES } from '../services/api';
+import { apiFetch, apiUrl, getTodayDateStr, MONTH_NAMES, photoUrl } from '../services/api';
 import type { Album, ScrapbookMemory, ScrapbookPhoto } from '../types';
 
 const SUGGESTED_ALBUMS = [
@@ -146,7 +146,7 @@ function PolaroidPiece({
       />
       <div className={`relative overflow-hidden rounded-[2px] bg-[#efe5d7] ${aspectClass}`}>
         <img
-          src={`/api/photos/${item.photo.id}`}
+          src={photoUrl(item.photo.id)}
           alt={label || 'Scrapbook photograph'}
           className="h-full w-full cursor-pointer object-cover transition duration-300 group-hover:scale-[1.03]"
           onClick={onView}
@@ -447,7 +447,7 @@ export function ScrapbookPage() {
         if (selectedFiles.length > 0) {
           const fd = new FormData();
           selectedFiles.forEach((s) => fd.append('photos', s.file));
-          await uploadFormWithProgress(`/api/memories/${editingMemory.id}/photos`, fd, setUploadProgress);
+          await uploadFormWithProgress(apiUrl(`/memories/${editingMemory.id}/photos`), fd, setUploadProgress);
         } else {
           setUploadProgress(100);
         }
@@ -463,7 +463,7 @@ export function ScrapbookPage() {
         fd.append('memoryDate', memDate);
         if (targetAlbumId) fd.append('albumId', targetAlbumId);
         selectedFiles.forEach((s) => fd.append('photos', s.file));
-        await uploadFormWithProgress('/api/memories', fd, setUploadProgress);
+        await uploadFormWithProgress(apiUrl('/memories'), fd, setUploadProgress);
         setSuccessMsg(
           `${selectedFiles.length} ${selectedFiles.length === 1 ? 'photograph' : 'photographs'} pasted into your scrapbook for ${formatShortHandDate(memDate)}.`
         );
@@ -1269,7 +1269,7 @@ export function ScrapbookPage() {
               )}
 
               <img
-                src={`/api/photos/${allItems[viewerIndex].photo.id}`}
+                src={photoUrl(allItems[viewerIndex].photo.id)}
                 alt={allItems[viewerIndex].memory.caption || allItems[viewerIndex].memory.title || 'Photograph'}
                 className="mx-auto max-h-[70vh] w-auto rounded object-contain"
               />

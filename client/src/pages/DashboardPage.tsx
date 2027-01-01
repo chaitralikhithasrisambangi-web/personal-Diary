@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { EmptyState, PhotoLightbox } from '../components/CommonUI';
 import { BotanicalSprig, VintageDivider } from '../components/FloralDecor';
-import { apiFetch, formatDeviceFullDate, formatShortDate, getTodayDateStr } from '../services/api';
+import { apiFetch, formatDeviceFullDate, formatShortDate, getTodayDateStr, photoUrl } from '../services/api';
 import type { DailyEntry, Dream, ScrapbookMemory } from '../types';
 
 interface DashboardData {
@@ -433,7 +433,7 @@ export function DashboardPage() {
                   onClick={() =>
                     firstPhoto &&
                     setLightbox({
-                      url: `/api/photos/${firstPhoto.id}`,
+                      url: photoUrl(firstPhoto.id),
                       title: mem.title,
                       caption: mem.caption,
                       date: formatShortDate(mem.memoryDate),
@@ -443,7 +443,7 @@ export function DashboardPage() {
                   <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#F2E9DC]">
                     {firstPhoto ? (
                       <img
-                        src={`/api/photos/${firstPhoto.id}`}
+                        src={photoUrl(firstPhoto.id)}
                         alt={mem.title}
                         className="h-full w-full object-cover"
                       />

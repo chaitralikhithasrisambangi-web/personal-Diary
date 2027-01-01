@@ -1,3 +1,19 @@
+// Optional external backend origin for static hosting or Capacitor Android builds.
+// Leave empty when Express serves both the API and frontend on the same origin.
+const rawApiBase = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+export const API_BASE_URL = rawApiBase.endsWith('/api')
+  ? rawApiBase.slice(0, -4)
+  : rawApiBase;
+
+export function apiUrl(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return `${API_BASE_URL}/api${normalized}`;
+}
+
+export function photoUrl(photoId: string): string {
+  return apiUrl(`/photos/${photoId}`);
+}
+
 function readCookie(name: string): string {
   const match = document.cookie.match(new RegExp(`(^| )${name}=([^;]+)`));
   return match ? decodeURIComponent(match[2]) : '';
@@ -38,12 +54,14 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
     }
   }
 
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(apiUrl(path), {
     method,
     headers,
     body,
     credentials: 'include',
   });
+
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
 
   if (!response.ok) {
     let errorMessage =
@@ -53,16 +71,26 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
           ? 'Requested diary endpoint was not found.'
           : `Request failed (${response.status})`;
     let errorCode: string | undefined;
-    try {
-      const data = await response.json();
-      if (data && typeof data.error === 'string' && data.error.trim()) {
-        errorMessage = data.error;
+    if (contentType.includes('application/json')) {
+      try {
+        const data = await response.json();
+        if (data && typeof data.error === 'string' && data.error.trim()) {
+          errorMessage = data.error;
+        }
+        errorCode = data.code;
+      } catch {
+        // invalid JSON on error response — keep friendly message above
       }
-      errorCode = data.code;
-    } catch {
-      // non-JSON response (e.g. proxy error) — keep friendly message above
     }
     throw new ApiError(response.status, errorMessage, errorCode);
+  }
+
+  if (!contentType.includes('application/json')) {
+    throw new ApiError(
+      502,
+      'Cannot reach the diary API server (received HTML instead of JSON). Please check that the backend is running and VITE_API_URL is configured for static/mobile deployments.',
+      'NON_JSON_RESPONSE'
+    );
   }
 
   return response.json() as Promise<T>;

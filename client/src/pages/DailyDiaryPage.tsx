@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { ConfirmDialog, PageHeader, PhotoLightbox, SaveStatusBadge } from '../components/CommonUI';
 import { useAuth } from '../context/AuthContext';
-import { apiFetch, formatReadableDate, getTodayDateStr } from '../services/api';
+import { apiFetch, formatReadableDate, getTodayDateStr, photoUrl } from '../services/api';
 import {
   LEARNING_CATEGORIES,
   type AdventureRecord,
@@ -673,10 +673,10 @@ export function DailyDiaryPage() {
                       >
                         <div className="aspect-square overflow-hidden rounded-sm bg-[#F2E9DC]">
                           <img
-                            src={`/api/photos/${photo.id}`}
+                            src={photoUrl(photo.id)}
                             alt={photo.originalName}
                             className="h-full w-full cursor-pointer object-cover transition duration-300 group-hover:scale-105"
-                            onClick={() => setLightboxUrl(`/api/photos/${photo.id}`)}
+                            onClick={() => setLightboxUrl(photoUrl(photo.id))}
                           />
                         </div>
                         <button

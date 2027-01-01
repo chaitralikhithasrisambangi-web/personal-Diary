@@ -11,7 +11,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { ConfirmDialog, EmptyState, PageHeader, PhotoLightbox } from '../components/CommonUI';
-import { apiFetch, formatShortDate, MONTH_NAMES } from '../services/api';
+import { apiFetch, formatShortDate, MONTH_NAMES, photoUrl } from '../services/api';
 import { DREAM_CATEGORIES, LEARNING_CATEGORIES, type Album, type DailyEntry, type Dream, type ScrapbookMemory } from '../types';
 
 interface ArchiveData {
@@ -328,10 +328,10 @@ export function ArchivePage() {
                   <article key={m.id} className="vintage-card p-4">
                     {m.photos[0] && (
                       <img
-                        src={`/api/photos/${m.photos[0].id}`}
+                        src={photoUrl(m.photos[0].id)}
                         alt={m.title}
                         className="mb-3 aspect-[4/3] w-full cursor-pointer rounded-lg object-cover"
-                        onClick={() => setLightboxUrl(`/api/photos/${m.photos[0].id}`)}
+                        onClick={() => setLightboxUrl(photoUrl(m.photos[0].id))}
                       />
                     )}
                     <div className="flex items-start justify-between gap-2">

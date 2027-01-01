@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { PageHeader } from '../components/CommonUI';
 import { useAuth } from '../context/AuthContext';
-import { apiFetch, formatBytes } from '../services/api';
+import { apiFetch, apiUrl, formatBytes } from '../services/api';
 import type { AppSettings, BackupEntry, Owner } from '../types';
 
 interface IntegrityReport {
@@ -379,7 +379,7 @@ export function SettingsPage() {
         </p>
 
         <div className="flex flex-wrap gap-3">
-          <a href="/api/backup/export" className="journal-btn-secondary">
+          <a href={apiUrl('/backup/export')} className="journal-btn-secondary">
             <Download className="h-4 w-4" />
             Export JSON Archive
           </a>
